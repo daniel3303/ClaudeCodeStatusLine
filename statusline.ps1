@@ -1,7 +1,8 @@
 # Source: https://github.com/daniel3303/ClaudeCodeStatusLine
 
 $VERSION = "1.4.5"
-# Single line: Model (effort) | dir@branch | tokens (%used) | 5h @reset | 7d @reset | extra | CLI version
+# Line 1: Model (effort) | dir@branch | tokens (%used) | 5h @reset | 7d @reset | extra | CLI version
+# Line 2: full current working directory
 
 # Read input from stdin
 $input = @($Input) -join "`n"
@@ -494,7 +495,11 @@ if ($cliVersion) {
     $out += " ${dim}|${reset} ${orange}v${cliVersion}${reset}"
 }
 
+# Second line: full working directory
+$cwdLine = ""
+if ($cwd) { $cwdLine = "`n${dim}${cwd}${reset}" }
+
 # Output
-Write-Host -NoNewline "$out$updateLine"
+Write-Host -NoNewline "$out$cwdLine$updateLine"
 
 exit 0

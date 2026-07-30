@@ -1,6 +1,7 @@
 #!/bin/bash
 # Source: https://github.com/daniel3303/ClaudeCodeStatusLine
-# Single line: Model (effort) | dir@branch | tokens (%used) | 5h @reset | 7d @reset | extra | CLI version
+# Line 1: Model (effort) | dir@branch | tokens (%used) | 5h @reset | 7d @reset | extra | CLI version
+# Line 2: full current working directory
 
 set -f  # disable globbing
 VERSION="1.4.5"
@@ -514,6 +515,9 @@ if [ -n "$cli_version" ]; then
 fi
 
 # Output
-printf "%b" "$out$update_line"
+printf "%b" "$out"
+# Second line: full working directory (printed with %s so backslashes stay literal)
+[ -n "$cwd" ] && printf "%b%s%b" "\n${dim}" "$cwd" "${reset}"
+printf "%b" "$update_line"
 
 exit 0
