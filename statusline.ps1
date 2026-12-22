@@ -11,6 +11,9 @@ if (-not $input) {
     exit 0
 }
 
+# Localized day names turn into "?" when the console code page lacks them
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false
+
 # ANSI escape - use [char]0x1b for PowerShell 5 compatibility ("`e" is PS7+ only)
 $esc = [char]0x1b
 
@@ -312,9 +315,9 @@ function Format-ResetTime([string]$isoStr, [string]$style) {
     try {
         $dt = [DateTimeOffset]::Parse($isoStr).LocalDateTime
         switch ($style) {
-            "time"     { return $dt.ToString("h:mmtt").ToLower() }
-            "datetime" { return $dt.ToString("ddd MMM d, h:mmtt").ToLower() }
-            default    { return $dt.ToString("MMM d").ToLower() }
+            "time"     { return $dt.ToString("HH:mm") }
+            "datetime" { return $dt.ToString("ddd MMM d, HH:mm") }
+            default    { return $dt.ToString("MMM d") }
         }
     } catch { return $null }
 }
@@ -325,9 +328,9 @@ function Format-EpochResetTime([object]$epoch, [string]$style) {
     try {
         $dt = [DateTimeOffset]::FromUnixTimeSeconds([long]$epoch).LocalDateTime
         switch ($style) {
-            "time"     { return $dt.ToString("h:mmtt").ToLower() }
-            "datetime" { return $dt.ToString("ddd MMM d, h:mmtt").ToLower() }
-            default    { return $dt.ToString("MMM d").ToLower() }
+            "time"     { return $dt.ToString("HH:mm") }
+            "datetime" { return $dt.ToString("ddd MMM d, HH:mm") }
+            default    { return $dt.ToString("MMM d") }
         }
     } catch { return $null }
 }
